@@ -4,21 +4,19 @@ class Solution {
         if(strs == null || strs.length == 0){
             return result;
         }
-        for(int i=0;i<strs[0].length();i++){
-            boolean isEqual = true;
-            for(int j=1;j<strs.length;j++){
-                
-                if(i >= strs[j].length() || strs[0].charAt(i)!=strs[j].charAt(i)){
-                    isEqual = false;
-                    break;
+        String first = strs[0];
+        int firstlen = first.length();
+        for(int i=1;i<strs.length;i++){
+            String s = strs[i];
+            while(firstlen > s.length() || !first.equals(s.substring(0,firstlen))){
+                firstlen--;
+                if(firstlen==0){
+                    return "";
                 }
-            }
-            if(isEqual){
-                result = result + strs[0].charAt(i);
-            }else{
-                break;
+                first = first.substring(0,firstlen);
             }
         }
-        return result;
+        
+        return first;
     }
 }
